@@ -28,6 +28,9 @@ Copy-Item (Join-Path $source 'SKILL.md') $SkillDir -Force
 Copy-Item (Join-Path $source 'README.md') $SkillDir -Force
 Copy-Item (Join-Path $source 'LICENSE') $SkillDir -Force
 Copy-Item (Join-Path $source 'references') $SkillDir -Recurse -Force
+$toolsDir = Join-Path $SkillDir 'scripts'
+New-Item -ItemType Directory -Force -Path $toolsDir | Out-Null
+Copy-Item (Join-Path $PSScriptRoot 'compare_ui.py') $toolsDir -Force
 
 Write-Host "Installed skill -> $SkillDir"
 

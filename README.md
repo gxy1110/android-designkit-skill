@@ -1,103 +1,49 @@
 # android-designkit
 
-一个可分发的 **Agent Skill**：用 DesignKit 模板设计 Android UI，强制 Jetpack Compose + Material 3 Expressive / Miuix 双风格，按设计令牌和 `Dk*` 组件出稿。
-
-> 这是**技能包**，不是 Android 工程，也不是 DSH 插件。真正的 Compose 组件库在 [gxy1110/designkit](https://github.com/gxy1110/designkit)。
-
-## 包含什么
-
-```text
-SKILL.md                       # 技能入口：触发条件、流程、硬约束
-references/
-├── component-design.md        # 组件设计方法论（五层模型、API 原则、状态矩阵）
-├── components.md              # 每个 Dk* 的 API 与行为
-├── design-tokens.md           # 色彩、字体、间距、圆角、动效
-├── page-recipes.md            # Home/Settings/List/Detail/About/Form 骨架
-├── review-checklist.md        # 交付前检查清单
-└── template-setup.md          # 克隆、环境、接入目标工程
-scripts/
-├── install.ps1                # Windows 安装
-└── install.sh                 # macOS / Linux 安装
-```
-
-**不包含**组件源码、Gradle 依赖或 APK；这些由模板仓库提供。
-
-## 安装
-
-### 方式 A：脚本
-
-```powershell
-# Windows
-git clone https://github.com/gxy1110/android-designkit-skill.git
-cd android-designkit-skill
-.\scripts\install.ps1 -WithTemplate
-```
-
-```bash
-# macOS / Linux
-git clone https://github.com/gxy1110/android-designkit-skill.git
-cd android-designkit-skill
-./scripts/install.sh --with-template
-```
-
-默认安装到 `~/.dsh/skills/android-designkit`，模板克隆到 `~/designkit`。
-
-### 方式 B：手动
-
-把整个目录复制到：
-
-```text
-~/.dsh/skills/android-designkit/
-```
-
-然后克隆模板：
-
-```bash
-git clone https://github.com/gxy1110/designkit.git ~/designkit
-```
-
-## 模板定位顺序
-
-技能不会写死路径，按顺序查找：
-
-1. `DESIGNKIT_HOME`
-2. `./designkit`
-3. `../designkit`
-4. `~/designkit`
-5. 都没有：提示克隆或询问路径
+用于设计、实现和评审 Android Compose 双风格界面的 Agent Skill。模板组件、依赖和 APK 属于独立的 [DesignKit 工程](https://github.com/gxy1110/designkit)。
 
 ## 使用
 
-在支持 Skill 的 Agent 里提出：
+在包含本技能的工作区，可直接指定 [SKILL.md](SKILL.md)。可以像这样提出需求。
 
-- “用 DesignKit 做一个设置页”
-- “把这个页面改成 Material 3 + Miuix 双风格”
-- “审查这个 Compose 页面是否符合 DesignKit”
+- 按 SukiSU Miuix 首页的信息层级重排这个工具页，保留现有功能，并验证 Material 模式。
+- 对照原版悬浮底栏，定位按住后图标重影、横滑时指示器跳格的原因并修复。
+- 评审设置页在窄屏、字体放大和深色模式下的可读性。
 
-Agent 会读取 `SKILL.md`，再按需加载 `references/`，并到模板仓库确认真实 API 后出代码。
+入口文件按任务指向页面配方、组件索引、设计令牌、组件设计、[玻璃与动效诊断](references/glass-motion.md)和[验收方法](references/review-checklist.md)。优先使用目标工程实际接入的版本。独立模板可放在相邻的 `designkit/`，其他位置可设置 `DESIGNKIT_HOME`。版本和构建环境见[接入说明](references/template-setup.md)。
 
-## 环境要求
+## 可选安装
 
-- JDK 21
-- Android SDK：platform `android-37.2`、build-tools `37.0.0`
-- 能访问 GitHub（首次克隆模板）
+在技能仓库根目录运行。以下默认安装到 `~/.dsh/skills/android-designkit`。Codex 用户可以指定自己的 skills 目录。已在本地使用模板时可跳过获取远端模板，避免切换到不同版本。
 
-只有设计规则、不构建时，不需要 Android SDK；但要验证代码，必须能编译模板。
+```powershell
+# Windows，默认目录
+.\scripts\install.ps1 -SkipTemplate
 
-## 更新
-
-```bash
-cd android-designkit-skill
-git pull
-./scripts/install.sh --skip-template
+# Codex，使用默认 CODEX_HOME 时
+.\scripts\install.ps1 -SkillDir (Join-Path $HOME '.codex/skills/android-designkit') -SkipTemplate
 ```
 
-模板单独更新：
-
 ```bash
-cd ~/designkit && git pull
+# macOS 或 Linux，默认目录
+bash scripts/install.sh --skip-template
+
+# Codex
+SKILL_DIR="${CODEX_HOME:-$HOME/.codex}/skills/android-designkit" bash scripts/install.sh --skip-template
 ```
+
+需要同时获取模板时，Windows 把 `-SkipTemplate` 换成 `-WithTemplate`，其他平台将 `--skip-template` 换成 `--with-template`。脚本默认把模板克隆到 `~/designkit`。若该目录已有 Git 工程，脚本会执行 `git pull --ff-only`。
+
+## 离线截图对照
+
+Python 3 标准库即可。提供两张相同分辨率的 PNG，输出文件名需尚未使用。
+
+```sh
+python scripts/compare_ui.py before.png after.png -o compare.html --bottom 450
+```
+
+打开生成的 HTML 可拖动分隔线、切换全屏截图与底部特写、查看差异。省略 `--bottom` 时默认先显示整页。HTML 内嵌两张原始截图，不依赖外部服务。
 
 ## 许可证
 
-GPL-3.0-or-later。DesignKit 模板同样使用 GPL-3.0-or-later；SukiSU 的角色插画/图标有单独授权，不在本技能与模板内。
+GPL-3.0-or-later。SukiSU 的角色插画和特殊授权图标未随技能包分发。

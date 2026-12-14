@@ -24,10 +24,10 @@ if [[ ! -f "$SOURCE/SKILL.md" ]]; then
   exit 1
 fi
 
-mkdir -p "$SKILL_DIR"
+mkdir -p "$SKILL_DIR/references" "$SKILL_DIR/scripts"
 cp "$SOURCE/SKILL.md" "$SOURCE/README.md" "$SOURCE/LICENSE" "$SKILL_DIR/"
-rm -rf "$SKILL_DIR/references"
-cp -R "$SOURCE/references" "$SKILL_DIR/references"
+cp -R "$SOURCE/references/." "$SKILL_DIR/references/"
+cp "$SOURCE/scripts/compare_ui.py" "$SKILL_DIR/scripts/"
 
 echo "Installed skill -> $SKILL_DIR"
 

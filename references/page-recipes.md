@@ -1,315 +1,199 @@
-# DesignKit 页面配方
+# 从页面任务到 Compose
 
-五种页面的可复制骨架。所有配方都遵守：`DkScreen` → `DkSection` → `DkCard` → `DkRow`，只用 `Dk*` 组件。
+先决定最重要的确认信息和动作，再安排其余内容。参考 SukiSU 时，匹配对应风格的首页和设置页。保留目标应用的真实数据和操作。没有统计需求的工具页可以直接从常用操作开始。
 
-## 1. Home（品牌 + 概览 + 入口）
+| 页面 | 推荐阅读顺序 | 窄屏或大字体时 |
+|---|---|---|
+| 首页 | 当前状态与原因 → 与状态有关的指标 → 高频入口 | 指标标签与数值可上下排。少用重复品牌、技术栈列表和纯装饰数字 |
+| 设置 | 高频偏好 → 相关选项 → 低频说明 | 选项过长时从分段选择换成下拉或详情。行尾放控件，解释移至行下 |
+| 目录或列表 | 搜索或筛选 → 结果 → 详情 | 分组随筛选结果更新，清空搜索可恢复。无结果时解释如何撤销当前条件 |
+| 详情 | 名称 → 当前状态 → 核心信息 → 可执行操作 | 简短标题放顶栏，完整名称或长描述在正文允许换行 |
+| 关于 | 产品、版本和用途 → 致谢、协议、支持入口 | 长许可文字独立可滚动，版本取构建信息。区分根 Tab 与设置页进入的二级路由 |
+| 表单 | 可见字段名 → 输入 → 行内反馈 → 提交 | 让键盘出现后仍可到达提交区，保存失败时保留输入。按操作后果决定是否需要二次确认 |
+
+## 可复用片段
+
+下面的片段可放在同一 Kotlin 文件。上层已提供 `DkTheme`。字符串参数从宿主资源或当前数据取得，回调接入已有导航与状态。名称以本地模板为准。旧模板若没有 `DkGroupItem`，参照[组件索引](components.md)里的兼容写法。
+
+```kotlin
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import dev.daji.designkit.ui.*
+```
+
+### 首页状态或关于页的内容区
+
+已经有 `DkScreen` 时，只插入内容。状态文案说明用户现在可以做什么。品牌页可以传产品名和版本信息。
 
 ```kotlin
 @Composable
-fun HomeScreen(onOpenSettings: () -> Unit) {
+fun OverviewContent(status: String, detail: String, action: String, onOpen: () -> Unit) {
     val colors = dkColors()
-
-    DkCard(
-        containerColor = colors.primaryContainer,
-        contentPadding = PaddingValues(DkSpacing.xl),
-    ) {
-        DkText("DesignKit", style = DkTextStyle.Headline, color = colors.onPrimaryContainer)
-        Spacer(Modifier.height(DkSpacing.sm))
+    DkCard(containerColor = colors.primaryContainer, modifier = Modifier.fillMaxWidth()) {
+        DkText(status, style = DkTextStyle.Title, color = colors.onPrimaryContainer)
         DkText(
-            "One source, two design languages.",
-            style = DkTextStyle.Body,
-            color = colors.onPrimaryContainer.copy(alpha = 0.85f),
+            text = detail,
+            modifier = Modifier.padding(top = DkSpacing.xs),
+            color = colors.onPrimaryContainer,
         )
-        Spacer(Modifier.height(DkSpacing.lg))
-        Row(horizontalArrangement = Arrangement.spacedBy(DkSpacing.sm)) {
-            DkStatusTag("2 styles", color = colors.onPrimaryContainer)
-            DkStatusTag("1 codebase", color = colors.onPrimaryContainer)
-        }
-    }
-
-    Spacer(Modifier.height(DkSpacing.md))
-    Row(horizontalArrangement = Arrangement.spacedBy(DkSpacing.md)) {
-        StatCard("12+", "Components", Modifier.weight(1f))
-        StatCard("7", "Color modes", Modifier.weight(1f))
-    }
-
-    DkSection("QUICK ACTIONS") {
-        DkCard(contentPadding = PaddingValues(0.dp)) {
-            DkArrowRow("Open settings", onClick = onOpenSettings, leadingIcon = DkIcons.settings)
-            DkDivider()
-            DkArrowRow("Tune the theme", onClick = onOpenSettings, leadingIcon = DkIcons.star)
-        }
+        DkButton(
+            text = action,
+            onClick = onOpen,
+            modifier = Modifier.padding(top = DkSpacing.md),
+            variant = DkButtonVariant.Tonal,
+        )
     }
 }
 ```
 
-要点：Hero 卡只用 `primaryContainer`；统计卡两列；入口不超过 4 行。
+### 设置分组
 
-## 2. Settings（分组开关）
+`DkSection` 管理区块间距。把连续行放进同一个 `Column`，避免每行之间都出现卡片级的留白。
 
 ```kotlin
 @Composable
-fun SettingsScreen(
-    dark: Boolean,
-    onDarkChange: (Boolean) -> Unit,
-    uiMode: DkUiMode,
-    onUiModeChange: (DkUiMode) -> Unit,
+fun AppearanceContent(
+    heading: String,
+    glassLabel: String,
+    glass: Boolean,
+    onGlassChange: (Boolean) -> Unit,
+    paletteLabel: String,
+    onOpenPalette: () -> Unit,
 ) {
-    DkSection("APPEARANCE") {
-        DkCard {
-            DkText("UI style", style = DkTextStyle.Label)
-            Spacer(Modifier.height(DkSpacing.sm))
-            DkSegmented(
-                options = DkUiMode.entries,
-                selected = uiMode,
-                onSelect = onUiModeChange,
-                label = { if (it == DkUiMode.Material) "Material" else "Miuix" },
-            )
-        }
-        DkCard(contentPadding = PaddingValues(0.dp)) {
-            DkSwitchRow("Dark mode", dark, onDarkChange, summary = "Independent of the system")
-        }
-    }
-
-    DkSection("TOKENS") {
-        DkCard(contentPadding = PaddingValues(0.dp)) {
-            TokenRow("Page gutter", "24dp")
-            DkDivider()
-            TokenRow("Card radius", "24dp")
-        }
-    }
-}
-```
-
-要点：一个设置分区一张卡；开关行不加箭头；跳转行用 `DkArrowRow`。
-
-## 3. List / Catalog（同构列表 + 空态）
-
-```kotlin
-@Composable
-fun ModuleListScreen(items: List<Module>) {
-    if (items.isEmpty()) {
-        DkSection("MODULES") {
-            DkCard {
-                DkEmptyState(
-                    title = "No modules installed",
-                    description = "Install a module and it will appear here.",
-                    icon = DkIcons.catalog,
-                )
+    DkSection(title = heading) {
+        Column {
+            DkGroupItem(index = 0, count = 2) {
+                DkSwitchRow(glassLabel, checked = glass, onCheckedChange = onGlassChange)
             }
-        }
-        return
-    }
-
-    DkSection("MODULES") {
-        DkCard(contentPadding = PaddingValues(0.dp)) {
-            items.forEachIndexed { index, item ->
-                DkRow(
-                    title = item.name,
-                    summary = item.description,
-                    leadingIcon = DkIcons.catalog,
-                    trailing = { DkStatusTag(if (item.enabled) "Enabled" else "Disabled") },
-                    onClick = { /* open detail */ },
-                )
-                if (index != items.lastIndex) DkDivider()
+            DkGroupItem(index = 1, count = 2) {
+                DkArrowRow(paletteLabel, onClick = onOpenPalette)
             }
         }
     }
 }
 ```
 
-要点：条目多时把 `Column` 换成 `LazyColumn`，但卡片的视觉分组保持不变；空态必须解释原因。
+### 可搜索的长列表
 
-## 4. Detail（头部 + 信息 + 主操作）
+宿主按路由保存搜索词和 `listState`，让它们在进入详情、切换主题和重建后一起恢复。下面的示例接收完整的本地列表，按标题或摘要匹配。每个 `id` 在列表中唯一且稳定。占位提示和清除按钮的描述由宿主从字符串资源读取。
 
 ```kotlin
+data class DirectoryEntry(val id: String, val title: String, val summary: String?)
+
 @Composable
-fun DetailScreen(item: Item, onPrimaryAction: () -> Unit) {
-    val colors = dkColors()
-
-    DkCard(contentPadding = PaddingValues(DkSpacing.xl)) {
-        DkText(item.title, style = DkTextStyle.Title)
-        Spacer(Modifier.height(DkSpacing.xs))
-        DkText(item.subtitle, style = DkTextStyle.Caption, color = colors.onSurfaceVariant)
-        Spacer(Modifier.height(DkSpacing.md))
-        DkStatusTag(item.status)
-    }
-
-    DkSection("DETAILS") {
-        DkCard(contentPadding = PaddingValues(0.dp)) {
-            DkRow("Version", trailing = { DkText(item.version, style = DkTextStyle.Caption) })
-            DkDivider()
-            DkRow("Size", trailing = { DkText(item.size, style = DkTextStyle.Caption) })
+fun DirectoryPage(
+    title: String,
+    entries: List<DirectoryEntry>,
+    query: String,
+    onQueryChange: (String) -> Unit,
+    searchHint: String,
+    clearLabel: String,
+    emptyTitle: String,
+    emptyHint: String,
+    listState: LazyListState,
+    onOpen: (String) -> Unit,
+    chrome: DkChromeState? = null,
+) {
+    val focus = LocalFocusManager.current
+    val matches = remember(entries, query) {
+        val term = query.trim()
+        if (term.isEmpty()) entries else entries.filter {
+            it.title.contains(term, ignoreCase = true) ||
+                it.summary.orEmpty().contains(term, ignoreCase = true)
         }
     }
-
-    Spacer(Modifier.height(DkSpacing.xxl))
-    DkButton("Install", onClick = onPrimaryAction, modifier = Modifier.fillMaxWidth())
+    DkScreen(
+        title = title,
+        listState = listState,
+        chromeState = chrome,
+        lazyContent = {
+            item(key = "search") {
+                DkSearchBar(
+                    value = query,
+                    onValueChange = { next ->
+                        onQueryChange(next)
+                        listState.requestScrollToItem(0)
+                    },
+                    placeholder = searchHint,
+                    clearContentDescription = clearLabel,
+                    modifier = Modifier.padding(bottom = DkSpacing.md),
+                )
+            }
+            if (matches.isEmpty()) {
+                item(key = "empty") {
+                    DkEmptyState(emptyTitle, emptyHint, icon = DkIcons.search)
+                }
+            }
+            itemsIndexed(matches, key = { _, entry -> "row:${entry.id}" }) { index, entry ->
+                DkGroupItem(index = index, count = matches.size) {
+                    DkArrowRow(
+                        title = entry.title,
+                        summary = entry.summary,
+                        onClick = {
+                            focus.clearFocus()
+                            onOpen(entry.id)
+                        },
+                    )
+                }
+            }
+        },
+    )
 }
 ```
 
-要点：主操作只在页面末尾出现一次；详情行右侧用 Caption，不用按钮。
+只在用户修改或清空搜索词时请求回到第一项。若改用 `LaunchedEffect(query)` 在进入页面时重置列表，从详情返回也会跳到顶部。远端搜索可由宿主直接提供匹配结果，忽略过期响应。加载结束后再显示空态，失败时提供原因和重试入口。
 
-## 5. About（品牌 + 致谢）
+### 详情中的编辑表单
 
-```kotlin
-@Composable
-fun AboutScreen() {
-    DkCard(contentPadding = PaddingValues(DkSpacing.xl)) {
-        DkText("DesignKit", style = DkTextStyle.Headline)
-        DkText("Version 0.1.0", style = DkTextStyle.Caption)
-        Spacer(Modifier.height(DkSpacing.md))
-        DkText("Dual-style Android UI foundation.", style = DkTextStyle.Body)
-    }
-
-    DkSection("BUILT WITH") {
-        DkCard(contentPadding = PaddingValues(0.dp)) {
-            TechRow("Jetpack Compose", "UI runtime")
-            DkDivider()
-            TechRow("Miuix", "Design language B")
-        }
-    }
-}
-```
-
-## 6. Form（输入 + 校验 + 提交）
+宿主根据当前输入传入错误与保存状态。实际业务中，提交成功后再返回父页，提交失败时允许修改。
 
 ```kotlin
 @Composable
-fun RenameScreen(
+fun EditDetailPage(
+    title: String,
+    backLabel: String,
+    nameLabel: String,
     name: String,
     onNameChange: (String) -> Unit,
+    error: String?,
+    saveLabel: String,
+    saving: Boolean,
     onSave: () -> Unit,
+    onBack: () -> Unit,
 ) {
-    var showConfirm by remember { mutableStateOf(false) }
-
-    DkSection("NAME") {
-        DkCard {
+    DkScreen(title = title, onBack = onBack, backContentDescription = backLabel) {
+        DkCard(modifier = Modifier.fillMaxWidth()) {
+            DkText(nameLabel, style = DkTextStyle.Subtitle)
             DkTextField(
                 value = name,
                 onValueChange = onNameChange,
-                placeholder = stringResource(R.string.rename_placeholder),
-                leadingIcon = DkIcons.person,
+                modifier = Modifier.padding(top = DkSpacing.sm),
             )
-            Spacer(Modifier.height(DkSpacing.md))
-            DkText(
-                text = stringResource(R.string.rename_hint),
-                style = DkTextStyle.Caption,
+            if (error != null) {
+                DkText(error, color = dkColors().error, style = DkTextStyle.Caption)
+            }
+            DkButton(
+                text = saveLabel,
+                enabled = name.isNotBlank() && error == null && !saving,
+                onClick = onSave,
+                modifier = Modifier.fillMaxWidth().padding(top = DkSpacing.lg),
             )
-        }
-    }
-
-    DkSection("ACTIONS") {
-        DkCard(contentPadding = PaddingValues(0.dp)) {
-            DkArrowRow(
-                title = stringResource(R.string.rename_confirm),
-                summary = stringResource(R.string.rename_confirm_summary),
-                leadingIcon = DkIcons.check,
-                onClick = { showConfirm = true },
-            )
-        }
-    }
-
-    DkDialog(
-        visible = showConfirm,
-        title = stringResource(R.string.rename_dialog_title),
-        message = stringResource(R.string.rename_dialog_message),
-        confirmLabel = stringResource(R.string.rename_dialog_confirm),
-        dismissLabel = stringResource(R.string.rename_dialog_cancel),
-        onConfirm = {
-            showConfirm = false
-            onSave()
-        },
-        onDismiss = { showConfirm = false },
-    )
-}
-```
-
-要点：错误提示放在字段下方（Caption + `colors.error`）；保存动作先弹 `DkDialog` 确认；所有文案走资源。
-
-## 7. 二级页面与返回栈
-
-```kotlin
-sealed interface Route {
-    data object Home : Route
-    data object Settings : Route
-    data class Detail(val id: String) : Route
-}
-
-class Navigator(initial: Route) {
-    val stack = mutableStateListOf(initial)
-    val current get() = stack.last()
-    val canGoBack get() = stack.size > 1
-    fun push(route: Route) = stack.add(route)
-    fun pop() = if (canGoBack) stack.removeAt(stack.lastIndex) else false
-}
-
-@Composable
-fun App() {
-    val navigator = remember { Navigator(Route.Home) }
-
-    BackHandler(enabled = navigator.canGoBack) { navigator.pop() }
-
-    DkScreen(
-        title = titleFor(navigator.current),
-        onBack = if (navigator.canGoBack) ({ navigator.pop() }) else null,
-        bottomBar = if (!navigator.canGoBack) {
-            { DkBottomBar(items, selected, onSelect) }
-        } else {
-            null
-        },
-    ) {
-        when (val route = navigator.current) {
-            Route.Home -> HomeScreen(onOpenDetail = { navigator.push(Route.Detail(it)) })
-            Route.Settings -> SettingsScreen(onOpenAbout = { navigator.push(Route.Detail("about")) })
-            is Route.Detail -> DetailContent(route.id)
         }
     }
 }
 ```
 
-要点：
+## 接入返回栈和共享底栏
 
-- 返回箭头与系统返回键走同一个 `pop()`；二级页不要 `finish()`。
-- 底栏只在 `!canGoBack` 时显示，避免二级页出现「已选中的父 Tab」。
-- 每个路由单独持有一个 `LazyListState`（`Map<Route, LazyListState>`），返回父页面时滚动位置不丢，新页面从顶部开始。
-- 二级页的标题用 `DkScreen(title = ...)`，返回后自动恢复父页标题。
-- 导航栈本身用 `rememberSaveable` 保存（路由序列化为字符串 key），语言/主题切换触发 Activity 重建时仍停在当前页。
-- 每个 Tab 再用 `HorizontalPager` 承载，左右滑动切换；底栏传 `pageOffset = currentPage + currentPageOffsetFraction`，胶囊跟随手指。
-- 底栏与各页共享 `DkChromeState`，滚动隐藏由当前页写入、共享 bar 读取；玻璃开关用 `glass` 参数传入，关闭时回退实心。
+模板导航代码位于 `app/src/main/java/dev/daji/designkit/`。按宿主已有导航方式复用以下约定。
 
-## 8. 标签页 / 下拉 / 弹层
-
-```kotlin
-@Composable
-fun FiltersContent() {
-    var tab by remember { mutableStateOf(0) }
-    var style by remember { mutableStateOf("TonalSpot") }
-    var showSheet by remember { mutableStateOf(false) }
-
-    DkTabRow(
-        tabs = listOf("Overview", "Details", "Activity"),
-        selectedIndex = tab,
-        onSelect = { tab = it },
-    )
-
-    DkDropdown(
-        label = "Palette style",
-        selected = style,
-        options = listOf("TonalSpot", "Vibrant", "Expressive"),
-        onSelect = { style = it },
-    )
-
-    DkButton("More filters", onClick = { showSheet = true })
-    DkBottomSheet(
-        visible = showSheet,
-        onDismiss = { showSheet = false },
-        title = "Filters",
-    ) {
-        DkText("Sheet content")
-        DkButton("Apply", onClick = { showSheet = false }, modifier = Modifier.fillMaxWidth())
-    }
-}
-```
-
-要点：Tab 只切换同一页面内的内容，不要拿它当导航；下拉选项不超过 6 个，更多时改用搜索；弹层只放一组相关操作，避免整页表单。
+- `navigation/DkNavigator.kt` 中的 `rememberDkNavigator()` 保存路由键。切 Tab 更新根路由，打开二级页用 `push`。系统返回和顶栏箭头共用 `pop`。有二级页时不要让后台 Pager 的回调清掉栈。
+- `navigation/DkScrollPositions.kt` 按路由键保存列表位置。把详情 ID 纳入键，区分同名根 Tab 和它的二级入口，避免互相覆盖位置。过滤后的结果数量改变时验证滚动锚点。
+- `MainActivity.kt` 示范 Pager、`DkChromeState`、取样层和 `DkBottomBar` 的接线。根页传共享状态，独立二级页不传。透镜与滚动诊断见[原版对照](glass-motion.md)。
