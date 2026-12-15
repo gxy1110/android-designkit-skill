@@ -26,8 +26,12 @@ fi
 
 mkdir -p "$SKILL_DIR/references" "$SKILL_DIR/scripts"
 cp "$SOURCE/SKILL.md" "$SOURCE/README.md" "$SOURCE/LICENSE" "$SKILL_DIR/"
-cp -R "$SOURCE/references/." "$SKILL_DIR/references/"
-cp "$SOURCE/scripts/compare_ui.py" "$SKILL_DIR/scripts/"
+cp "$SOURCE/compatibility.json" "$SKILL_DIR/"
+for directory in references assets examples evals; do
+  mkdir -p "$SKILL_DIR/$directory"
+  cp -R "$SOURCE/$directory/." "$SKILL_DIR/$directory/"
+done
+cp "$SOURCE/scripts/"*.py "$SOURCE/scripts/"install.* "$SKILL_DIR/scripts/"
 
 echo "Installed skill -> $SKILL_DIR"
 

@@ -13,7 +13,7 @@
 | `component/miuix/animation/` | 跟手位置、速度、按压、回弹和取消 |
 | `screen/home/HomeMiuix.kt`、`HomeMaterial.kt` 及 `screen/settings/` 下两套实现 | 首页状态和信息的先后关系、卡片密度、分段列表 |
 
-DesignKit 的两种主题共用悬浮底栏。路径依次为 `app/.../MainActivity.kt`、`components/.../ui/DkShell.kt`、`DkBottomBar.kt`、`DkLiquidBottomBar.kt`、`animation/` 与 `liquid/`。追踪真实调用，尤其要确认参数从调用方传入后在绘制处被读取。以下尺寸是本地原版的对照依据，适配方案可随窗口、字体和设备能力调整。
+DesignKit 的两种主题共用悬浮底栏。路径依次为 `app/.../DesignKitApp.kt`、`components/.../ui/DkShell.kt`、`DkBottomBar.kt`、`DkLiquidBottomBar.kt`、`animation/` 与 `liquid/`。追踪真实调用，尤其要确认参数从调用方传入后在绘制处被读取。以下尺寸是本地原版的对照依据，适配方案可随窗口、字体和设备能力调整。
 
 ## 将底栏拆成三层核对
 

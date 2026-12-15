@@ -1,0 +1,303 @@
+{
+  "catalog": {
+    "arrow-row": "DkArrowRow",
+    "avatar": "DkAvatar",
+    "badge": "DkBadge",
+    "banner": "DkBanner",
+    "bottom-action-bar": "DkBottomActionBar",
+    "bottom-bar": "DkBottomBar",
+    "bottom-sheet": "DkBottomSheet",
+    "button": "DkButton",
+    "card": "DkCard",
+    "checkbox": "DkCheckbox",
+    "checkbox-row": "DkCheckboxRow",
+    "chip-group": "DkChipGroup",
+    "code-block": "DkCodeBlock",
+    "color-picker": "DkColorPicker",
+    "dialog": "DkDialog",
+    "dropdown": "DkDropdown",
+    "empty-state": "DkEmptyState",
+    "error-state": "DkErrorState",
+    "expandable-card": "DkExpandableCard",
+    "filter-chip": "DkFilterChip",
+    "floating-action-button": "DkFloatingActionButton",
+    "form-field": "DkFormField",
+    "group-item": "DkGroupItem",
+    "loading-indicator": "DkLoadingIndicator",
+    "menu": "DkMenu",
+    "multi-select": "DkMultiSelect",
+    "navigation-rail": "DkNavigationRail",
+    "number-field": "DkNumberField",
+    "password-field": "DkPasswordField",
+    "progress-bar": "DkProgressBar",
+    "radio-button": "DkRadioButton",
+    "radio-row": "DkRadioRow",
+    "result-state": "DkResultState",
+    "row": "DkRow",
+    "screen": "DkScreen",
+    "search-bar": "DkSearchBar",
+    "searchable-dropdown": "DkSearchableDropdown",
+    "section": "DkSection",
+    "segmented": "DkSegmented",
+    "skeleton": "DkSkeleton",
+    "slider": "DkSlider",
+    "snackbar": "DkSnackbar",
+    "status-tag": "DkStatusTag",
+    "swatches": "DkColorSwatches",
+    "switch": "DkSwitch",
+    "switch-row": "DkSwitchRow",
+    "tab-row": "DkTabRow",
+    "text-area": "DkTextArea",
+    "text-field": "DkTextField",
+    "warning-card": "DkWarningCard"
+  },
+  "functions": {
+    "DkArrowRow": [
+      "fun DkArrowRow( title: String, onClick: () -> Unit, modifier: Modifier = Modifier, summary: String? = null, leadingIcon: ImageVector? = null, enabled: Boolean = true, )"
+    ],
+    "DkAvatar": [
+      "fun DkAvatar(name: String, modifier: Modifier = Modifier)"
+    ],
+    "DkBadge": [
+      "fun DkBadge(count: Int, modifier: Modifier = Modifier, label: String = count.toString())"
+    ],
+    "DkBanner": [
+      "fun DkBanner( title: String, message: String, modifier: Modifier = Modifier, icon: ImageVector = DkIcons.about, action: (@Composable () -> Unit)? = null, )"
+    ],
+    "DkBottomActionBar": [
+      "fun DkBottomActionBar( primary: String, onPrimary: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, secondary: (@Composable () -> Unit)? = null, )"
+    ],
+    "DkBottomBar": [
+      "fun DkBottomBar( items: List<DkNavItem>, selectedIndex: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, glass: Boolean = true, pageOffset: Float = selectedIndex.toFloat(), )"
+    ],
+    "DkBottomBarLegacy": [
+      "fun DkBottomBarLegacy( items: List<DkNavItem>, selectedIndex: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, glass: Boolean = true, pageOffset: Float = selectedIndex.toFloat(), )"
+    ],
+    "DkBottomSheet": [
+      "fun DkBottomSheet( visible: Boolean, onDismiss: () -> Unit, title: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit, )"
+    ],
+    "DkButton": [
+      "fun DkButton( text: String, onClick: () -> Unit, modifier: Modifier = Modifier, variant: DkButtonVariant = DkButtonVariant.Primary, enabled: Boolean = true, leadingIcon: ImageVector? = null, )"
+    ],
+    "DkCard": [
+      "fun DkCard( modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, containerColor: Color = Color.Unspecified, contentPadding: PaddingValues = PaddingValues(DkSpacing.lg), cornerRadius: Dp = DkRadius.lg, press: DkCardPress = DkCardPress.Default, content: @Composable ColumnScope.() -> Unit, )"
+    ],
+    "DkCheckbox": [
+      "fun DkCheckbox( checked: Boolean, onCheckedChange: (Boolean) -> Unit, label: String, modifier: Modifier = Modifier, enabled: Boolean = true, )"
+    ],
+    "DkCheckboxRow": [
+      "fun DkCheckboxRow( title: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier, summary: String? = null, enabled: Boolean = true, )"
+    ],
+    "DkChipGroup": [
+      "fun <T> DkChipGroup( options: List<T>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier, label: (T) -> String, )"
+    ],
+    "DkCodeBlock": [
+      "fun DkCodeBlock( code: String, modifier: Modifier = Modifier, codeLabel: String = stringResource(R.string.dk_code), copyLabel: String = stringResource(R.string.dk_copy), )"
+    ],
+    "DkColorPicker": [
+      "fun DkColorPicker( selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, colors: List<Int> = dev.daji.designkit.core.theme.DkKeyColors, )"
+    ],
+    "DkColorSwatches": [
+      "fun DkColorSwatches( colorsList: List<Int>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, )"
+    ],
+    "DkDialog": [
+      "fun DkDialog( visible: Boolean, title: String, message: String, confirmLabel: String, onConfirm: () -> Unit, onDismiss: () -> Unit, dismissLabel: String? = null, )"
+    ],
+    "DkDivider": [
+      "fun DkDivider(modifier: Modifier = Modifier, color: Color = dkColors().outline.copy(alpha = 0.18f))"
+    ],
+    "DkDropdown": [
+      "fun DkDropdown( label: String, selected: String, options: List<String>, onSelect: (String) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, )"
+    ],
+    "DkEmptyState": [
+      "fun DkEmptyState( title: String, description: String, modifier: Modifier = Modifier, icon: ImageVector = Icons.Filled.Star, )"
+    ],
+    "DkErrorState": [
+      "fun DkErrorState( title: String, description: String, retryLabel: String, onRetry: () -> Unit, modifier: Modifier = Modifier, )"
+    ],
+    "DkExpandableCard": [
+      "fun DkExpandableCard( title: String, expanded: Boolean, onExpandedChange: (Boolean) -> Unit, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit, )"
+    ],
+    "DkFilterChip": [
+      "fun DkFilterChip( text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, singleChoice: Boolean = false, )"
+    ],
+    "DkFloatingActionButton": [
+      "fun DkFloatingActionButton( icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, )"
+    ],
+    "DkFloatingBarItem": [
+      "fun RowScope.DkFloatingBarItem( selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit, )"
+    ],
+    "DkFormField": [
+      "fun DkFormField( label: String, value: String, onValueChange: (String) -> Unit, modifier: Modifier = Modifier, hint: String? = null, errorText: String? = null, enabled: Boolean = true, readOnly: Boolean = false, )"
+    ],
+    "DkGroupItem": [
+      "fun DkGroupItem( index: Int, count: Int, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit, )"
+    ],
+    "DkIcon": [
+      "fun DkIcon( imageVector: ImageVector, contentDescription: String? = null, modifier: Modifier = Modifier, tint: Color = Color.Unspecified, )"
+    ],
+    "DkIconButton": [
+      "fun DkIconButton( imageVector: ImageVector, contentDescription: String?, onClick: () -> Unit, modifier: Modifier = Modifier, tint: Color = Color.Unspecified, )"
+    ],
+    "DkLiquidBottomBar": [
+      "fun DkLiquidBottomBar( selectedIndex: Int, onSelected: (index: Int) -> Unit, backdrop: Backdrop?, tabsCount: Int, accentColor: Color, tabContentColor: Color, surfaceContainer: Color, outlineColor: Color = Color.Unspecified, isDark: Boolean, glass: Boolean, modifier: Modifier = Modifier, pageOffset: Float = selectedIndex.toFloat(), content: @Composable RowScope.((Int) -> Unit) -> Unit, )"
+    ],
+    "DkLoadingIndicator": [
+      "fun DkLoadingIndicator( modifier: Modifier = Modifier, label: String = stringResource(R.string.dk_loading), )"
+    ],
+    "DkMenu": [
+      "fun DkMenu( expanded: Boolean, onDismiss: () -> Unit, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit, )"
+    ],
+    "DkMultiSelect": [
+      "fun <T> DkMultiSelect( options: List<T>, selected: Set<T>, onChange: (Set<T>) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, label: (T) -> String, )"
+    ],
+    "DkNavigationRail": [
+      "fun DkNavigationRail( items: List<DkNavItem>, selectedIndex: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, )"
+    ],
+    "DkNumberField": [
+      "fun DkNumberField( value: String, onValueChange: (String) -> Unit, range: IntRange, modifier: Modifier = Modifier, enabled: Boolean = true, )"
+    ],
+    "DkPasswordField": [
+      "fun DkPasswordField( value: String, onValueChange: (String) -> Unit, label: String, modifier: Modifier = Modifier, enabled: Boolean = true, )"
+    ],
+    "DkProgressBar": [
+      "fun DkProgressBar(progress: Float?, modifier: Modifier = Modifier)"
+    ],
+    "DkRadioButton": [
+      "fun DkRadioButton( selected: Boolean, onSelect: () -> Unit, label: String, modifier: Modifier = Modifier, enabled: Boolean = true, )"
+    ],
+    "DkRadioRow": [
+      "fun DkRadioRow( title: String, selected: Boolean, onSelect: () -> Unit, modifier: Modifier = Modifier, summary: String? = null, enabled: Boolean = true, )"
+    ],
+    "DkResultState": [
+      "fun DkResultState( title: String, description: String, success: Boolean, modifier: Modifier = Modifier, action: (@Composable () -> Unit)? = null, )"
+    ],
+    "DkRow": [
+      "fun DkRow( title: String, modifier: Modifier = Modifier, summary: String? = null, leadingIcon: ImageVector? = null, trailing: (@Composable () -> Unit)? = null, onClick: (() -> Unit)? = null, showArrow: Boolean = onClick != null, )"
+    ],
+    "DkScreen": [
+      "fun DkScreen( title: String, modifier: Modifier = Modifier, subtitle: String? = null, onBack: (() -> Unit)? = null, backContentDescription: String = stringResource(R.string.dk_back), listState: LazyListState = rememberLazyListState(), bottomBar: (@Composable () -> Unit)? = null, chromeState: DkChromeState? = null, contentBottomPadding: Dp? = null, lazyContent: (LazyListScope.() -> Unit)? = null, actions: (@Composable () -> Unit)? = null, captureBackdrop: Boolean = true, content: @Composable ColumnScope.() -> Unit = {}, )"
+    ],
+    "DkSearchBar": [
+      "fun DkSearchBar( value: String, onValueChange: (String) -> Unit, modifier: Modifier = Modifier, placeholder: String = stringResource(R.string.dk_search), clearContentDescription: String = stringResource(R.string.dk_clear), )"
+    ],
+    "DkSearchableDropdown": [
+      "fun DkSearchableDropdown( label: String, selected: String, options: List<String>, onSelect: (String) -> Unit, modifier: Modifier = Modifier, placeholder: String = stringResource(R.string.dk_search), clearContentDescription: String = stringResource(R.string.dk_clear), emptyText: String = stringResource(R.string.dk_empty), enabled: Boolean = true, maxVisibleOptions: Int = 6, )"
+    ],
+    "DkSection": [
+      "fun DkSection( title: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit, )"
+    ],
+    "DkSegmented": [
+      "fun <T> DkSegmented( options: List<T>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier, label: (T) -> String, )"
+    ],
+    "DkSkeleton": [
+      "fun DkSkeleton( modifier: Modifier = Modifier, lines: Int = 3, label: String = stringResource(R.string.dk_loading), )"
+    ],
+    "DkSlider": [
+      "fun DkSlider( value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = Modifier, valueRange: ClosedFloatingPointRange<Float> = 0f..1f, steps: Int = 0, enabled: Boolean = true, onValueChangeFinished: (() -> Unit)? = null, )"
+    ],
+    "DkSnackbar": [
+      "fun DkSnackbar( message: String, onDismiss: () -> Unit, modifier: Modifier = Modifier, action: (@Composable () -> Unit)? = null, )"
+    ],
+    "DkStatusTag": [
+      "fun DkStatusTag( text: String, modifier: Modifier = Modifier, color: Color = dkColors().primary, )"
+    ],
+    "DkSwitch": [
+      "fun DkSwitch( checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, )"
+    ],
+    "DkSwitchRow": [
+      "fun DkSwitchRow( title: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier, summary: String? = null, leadingIcon: ImageVector? = null, enabled: Boolean = true, )"
+    ],
+    "DkTabRow": [
+      "fun DkTabRow( tabs: List<String>, selectedIndex: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, )"
+    ],
+    "DkText": [
+      "fun DkText( text: String, modifier: Modifier = Modifier, style: DkTextStyle = DkTextStyle.Body, color: Color = Color.Unspecified, maxLines: Int = Int.MAX_VALUE, overflow: TextOverflow = TextOverflow.Clip, fontSize: TextUnit? = null, fontWeight: FontWeight? = null, lineHeight: TextUnit? = null, fontFamily: FontFamily? = null, )"
+    ],
+    "DkTextArea": [
+      "fun DkTextArea( value: String, onValueChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier, enabled: Boolean = true, readOnly: Boolean = false, )"
+    ],
+    "DkTextField": [
+      "fun DkTextField( value: String, onValueChange: (String) -> Unit, modifier: Modifier = Modifier, placeholder: String = \"\", leadingIcon: ImageVector? = null, trailingIcon: (@Composable () -> Unit)? = null, singleLine: Boolean = true, enabled: Boolean = true, readOnly: Boolean = false, errorText: String? = null, keyboardOptions: KeyboardOptions = KeyboardOptions.Default, visualTransformation: VisualTransformation = VisualTransformation.None, )"
+    ],
+    "DkTheme": [
+      "fun DkTheme( uiMode: DkUiMode = LocalDkUiMode.current, config: DkThemeConfig = LocalDkThemeConfig.current, content: @Composable () -> Unit, )"
+    ],
+    "DkWarningCard": [
+      "fun DkWarningCard(message: String, modifier: Modifier = Modifier)"
+    ]
+  },
+  "tokens": [
+    "object DkSpacing {",
+    "val xxs = 2.dp",
+    "val xs = 4.dp",
+    "val sm = 8.dp",
+    "val md = 12.dp",
+    "val lg = 16.dp",
+    "val xl = 20.dp",
+    "val xxl = 24.dp",
+    "val xxxl = 32.dp",
+    "val huge = 48.dp",
+    "val page",
+    "@Composable get() = if (LocalDkUiMode.current == DkUiMode.Miuix) md else lg",
+    "}",
+    "object DkRadius {",
+    "val sm = 12.dp",
+    "val md = 18.dp",
+    "val lg = 24.dp",
+    "val xl = 32.dp",
+    "val hero = 28.dp",
+    "val tile = 22.dp",
+    "val pill = 100.dp",
+    "}",
+    "object DkSize {",
+    "val minTouchTarget = 48.dp",
+    "val icon = 24.dp",
+    "val smallIcon = 18.dp",
+    "val bottomBar = 64.dp",
+    "val swatch = 30.dp",
+    "}",
+    "object DkMotion {",
+    "const val Short = 150",
+    "const val Medium = 280",
+    "const val Long = 450",
+    "}",
+    "object DkLayout {",
+    "val railBreakpoint = 600.dp",
+    "val splitBreakpoint = 840.dp",
+    "val contentMaxWidth = 720.dp",
+    "val dialogMaxWidth = 560.dp",
+    "val statusHeight = 188.dp",
+    "val statusInset = 22.dp",
+    "val tileHeight = 88.dp",
+    "val tileInset = 14.dp",
+    "}",
+    "object DkDisplayType {",
+    "val hero = 36.sp",
+    "val heroLine = 44.sp",
+    "val metric @Composable get() = if (LocalDkUiMode.current == DkUiMode.Material) 28.sp else 26.sp",
+    "val detail = 14.sp",
+    "}",
+    "object DkElevation {",
+    "val floating = 10.dp",
+    "val raised = 4.dp",
+    "}",
+    "object DkOpacity {",
+    "const val Disabled = 0.38f",
+    "const val Scrim = 0.45f",
+    "const val Secondary = 0.78f",
+    "}",
+    "object DkGlass {",
+    "val edge = 28.dp",
+    "val slot = 76.dp",
+    "val inset = 4.dp",
+    "val blur = 4.dp",
+    "val refraction = 24.dp",
+    "val restingHeight = DkSize.bottomBar - inset * 2",
+    "val pressedHeight = 78.dp",
+    "const val SurfaceAlpha = 0.4f",
+    "const val PressScale = 1.2f",
+    "}"
+  ],
+  "version": "1.0.0"
+}

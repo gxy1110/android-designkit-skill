@@ -27,10 +27,16 @@ New-Item -ItemType Directory -Force -Path $SkillDir | Out-Null
 Copy-Item (Join-Path $source 'SKILL.md') $SkillDir -Force
 Copy-Item (Join-Path $source 'README.md') $SkillDir -Force
 Copy-Item (Join-Path $source 'LICENSE') $SkillDir -Force
-Copy-Item (Join-Path $source 'references') $SkillDir -Recurse -Force
+Copy-Item (Join-Path $source 'compatibility.json') $SkillDir -Force
+foreach ($directory in @('references', 'assets', 'examples', 'evals')) {
+    $destination = Join-Path $SkillDir $directory
+    New-Item -ItemType Directory -Force -Path $destination | Out-Null
+    Copy-Item (Join-Path $source "$directory/*") $destination -Recurse -Force
+}
 $toolsDir = Join-Path $SkillDir 'scripts'
 New-Item -ItemType Directory -Force -Path $toolsDir | Out-Null
-Copy-Item (Join-Path $PSScriptRoot 'compare_ui.py') $toolsDir -Force
+Copy-Item (Join-Path $PSScriptRoot '*.py') $toolsDir -Force
+Copy-Item (Join-Path $PSScriptRoot 'install.*') $toolsDir -Force
 
 Write-Host "Installed skill -> $SkillDir"
 

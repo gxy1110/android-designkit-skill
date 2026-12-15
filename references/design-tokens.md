@@ -30,3 +30,11 @@
 - 要跟随壁纸，选 `MONET_SYSTEM`、`MONET_LIGHT` 或 `MONET_DARK` 并传 `keyColor = 0`，核对 Android 12 以前的回退。仅设 `SYSTEM` 表示明暗随系统。
 - 调色板和 `ColorSpec` 组合参考 `effectiveFor`。检查深色时注意 Material 的 `DARK_AMOLED` 与 Miuix 的 `pureBlack` 各自作用的表面。
 - `DkMotion.Short/Medium/Long` 为 150、280、450ms，适合离散变化。手势进度直接跟随手指，回弹依据弹簧阻尼和速度调整。见[动效诊断](glass-motion.md)。
+
+## 1.0 补充
+
+- `DkLayout` 定义 600dp 侧栏、840dp 双栏、720dp 单个内容区上限、560dp 弹窗上限。首页使用 statusHeight、statusInset、tileHeight 与 tileInset。
+- `DkDisplayType` 的 hero、metric 和 detail 为首页专用。普通正文继续用六种 DkTextStyle 角色。
+- `DkElevation` 的 floating 和 raised 用于悬浮表面。`DkOpacity` 定义 Disabled、Scrim 与 Secondary。
+- `DkGlass` 管理 edge、slot、inset、blur、refraction、restingHeight、pressedHeight、SurfaceAlpha 和 PressScale。玻璃仅用于有动态背景和明确层级的场合。
+- `DkThemeConfig.pureBlack` 对两套风格的深色页面生效。reducedMotion 简化模板的导航、卡片和透镜反馈。它不保证第三方控件全部停用动画。

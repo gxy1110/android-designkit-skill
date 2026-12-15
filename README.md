@@ -2,6 +2,12 @@
 
 用于设计、实现和评审 Android Compose 双风格界面的 Agent Skill。模板组件、依赖和 APK 属于独立的 [DesignKit 工程](https://github.com/gxy1110/designkit)。
 
+## 3.0.0 与模板 1.0.0
+
+[设计原则和双风格截图](references/design.md) · [宽屏与无障碍](references/adaptive.md) · [兼容记录](compatibility.json) · [维护与评测](references/maintenance.md)
+
+技能包含 50 个目录条目的选择说明、可检索的函数签名、9 张模拟器截图及长列表与异步表单示例。运行 `python scripts/validate_skill.py` 检查安装完整性。技能可以独立阅读，编译和运行时需要 Android 工程。
+
 ## 使用
 
 在包含本技能的工作区，可直接指定 [SKILL.md](SKILL.md)。可以像这样提出需求。

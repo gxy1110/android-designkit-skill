@@ -196,4 +196,4 @@ fun EditDetailPage(
 
 - `navigation/DkNavigator.kt` 中的 `rememberDkNavigator()` 保存路由键。切 Tab 更新根路由，打开二级页用 `push`。系统返回和顶栏箭头共用 `pop`。有二级页时不要让后台 Pager 的回调清掉栈。
 - `navigation/DkScrollPositions.kt` 按路由键保存列表位置。把详情 ID 纳入键，区分同名根 Tab 和它的二级入口，避免互相覆盖位置。过滤后的结果数量改变时验证滚动锚点。
-- `MainActivity.kt` 示范 Pager、`DkChromeState`、取样层和 `DkBottomBar` 的接线。根页传共享状态，独立二级页不传。透镜与滚动诊断见[原版对照](glass-motion.md)。
+- `DesignKitApp.kt` 示范 Pager、`DkChromeState`、取样层和 `DkBottomBar` 的接线。根页传共享状态，独立二级页不传。透镜与滚动诊断见[原版对照](glass-motion.md)。

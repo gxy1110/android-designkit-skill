@@ -1,0 +1,52 @@
+name: verify-skill
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check skill structure and determine template revision
+        id: target
+        run: |
+          python scripts/validate_skill.py
+          python -c 'import json; print("sha=" + json.load(open("compatibility.json"))["commit"])' >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: gxy1110/designkit
+          ref: ${{ steps.target.outputs.sha }}
+          path: template
+          persist-credentials: false
+      - name: Check signatures, component catalog and visual references
+        run: |
+          python template/scripts/verify.py
+          python scripts/validate_skill.py --template template
+          SKILL_DIR="$RUNNER_TEMP/android-designkit" bash scripts/install.sh --skip-template
+          python "$RUNNER_TEMP/android-designkit/scripts/validate_skill.py" --template template
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compile template and skill examples
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.2" "build-tools;37.0.0"
+          python template/scripts/verify.py --compile --skill .
+      - name: Package validated skill
+        run: python scripts/package_skill.py android-designkit.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-designkit
+          path: android-designkit.zip
+          if-no-files-found: error

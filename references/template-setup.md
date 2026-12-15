@@ -10,7 +10,7 @@
 
 - `:core` 的 `src/main/java/dev/daji/designkit/core/theme/DkTheme.kt` 管理颜色和风格。
 - `:components` 的 `src/main/java/dev/daji/designkit/ui/` 提供页面壳、布局令牌和可组合控件。
-- `:app` 的 `MainActivity.kt` 和 `navigation/` 演示根页面、返回栈、玻璃采样和滚动位置恢复。
+- `:app` 的 `MainActivity.kt`、`DesignKitApp.kt` 和 `navigation/` 演示根页面、返回栈、玻璃采样和滚动位置恢复。
 - `:catalog` 的 `CatalogScreen.kt`、`DkCatalog.kt`、`Showcase.kt` 演示组件用法和交互。
 
 需要接入独立项目时，根据项目已有模块命名和依赖策略复用 `:core`、`:components`。只在任务需要时引入示例代码。迁移源码时保留相应的许可和署名，避免覆盖已有 Gradle 或业务模块。
